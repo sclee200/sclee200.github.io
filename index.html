@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이상철 | 자기소개서</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a192f;
+      --navy-light: #112240;
+      --lightest: #e6f1ff;
+      --light: #ccd6f6;
+      --muted: #8892b0;
+      --accent: #64ffda;
+      --accent-dim: rgba(100, 255, 218, 0.12);
+      --font: "Inter", "Noto Sans KR", system-ui, sans-serif;
+      --sidebar-w: clamp(240px, 32vw, 320px);
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--navy);
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      z-index: 500;
+      padding: 0.75rem 1rem;
+      background: var(--accent);
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: top 0.2s;
+    }
+
+    .skip:focus {
+      top: 1rem;
+      outline: 2px solid var(--lightest);
+      outline-offset: 2px;
+    }
+
+    .layout {
+      min-height: 100vh;
+      display: flex;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      padding: 6rem 2.5rem 3rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 100;
+      overflow-y: auto;
+      background: linear-gradient(180deg, var(--navy) 0%, rgba(10, 25, 47, 0.97) 100%);
+    }
+
+    .profile-photo {
+      margin: 0;
+      padding: 0;
+    }
+
+    .profile-photo__frame {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(100, 255, 218, 0.38);
+      box-shadow:
+        0 0 0 1px rgba(100, 255, 218, 0.08),
+        0 18px 48px rgba(2, 12, 27, 0.55);
+      background: linear-gradient(145deg, var(--navy-light) 0%, rgba(17, 34, 64, 0.9) 100%);
+      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.35s var(--ease);
+    }
+
+    .profile-photo:hover .profile-photo__frame,
+    .profile-photo:focus-within .profile-photo__frame {
+      border-color: rgba(100, 255, 218, 0.65);
+      box-shadow:
+        0 0 0 1px rgba(100, 255, 218, 0.12),
+        0 22px 56px rgba(2, 12, 27, 0.65);
+      transform: translateY(-2px);
+    }
+
+    .profile-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .profile-photo--sidebar .profile-photo__frame {
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-photo--main {
+      display: none;
+      margin: 0 0 1.75rem;
+      max-width: max-content;
+    }
+
+    .profile-photo--main .profile-photo__frame {
+      width: 118px;
+      height: 118px;
+      border-radius: 16px;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: clamp(2.25rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--lightest);
+      line-height: 1.1;
+    }
+
+    .brand-role {
+      margin: 0.75rem 0 0;
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--light);
+    }
+
+    .brand-lead {
+      margin: 1.25rem 0 0;
+      max-width: 280px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .nav-wrap {
+      margin-top: 3.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-list li {
+      margin: 0;
+    }
+
+    .nav-list a {
+      display: block;
+      position: relative;
+      padding: 0.65rem 0 0.65rem 1.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--light);
+      text-decoration: none;
+      transition: color 0.2s var(--ease);
+    }
+
+    .nav-list a::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2px;
+      height: 0;
+      background: var(--accent);
+      border-radius: 1px;
+      transition: height 0.25s var(--ease);
+    }
+
+    .nav-list a:hover {
+      color: var(--lightest);
+    }
+
+    .nav-list a:hover::before {
+      height: 12px;
+      opacity: 0.6;
+    }
+
+    .nav-list a.is-active {
+      color: var(--lightest);
+    }
+
+    .nav-list a.is-active::before {
+      height: 100%;
+      max-height: 2.25rem;
+      opacity: 1;
+    }
+
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 6rem 3rem 8rem 2rem;
+      max-width: 46rem;
+    }
+
+    .intro-block {
+      margin-bottom: 0.25rem;
+    }
+
+    .intro-kicker {
+      margin: 0 0 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .intro-lead {
+      margin: 0 0 3.25rem;
+      font-size: clamp(1.05rem, 2vw, 1.15rem);
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 38em;
+    }
+
+    .intro-lead strong {
+      color: var(--lightest);
+      font-weight: 500;
+    }
+
+    .skill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: -2rem 0 4rem;
+    }
+
+    .skill-pill {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid rgba(100, 255, 218, 0.2);
+    }
+
+    section {
+      margin-bottom: 5rem;
+      scroll-margin-top: 2rem;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    section h2 {
+      margin: 0 0 1.25rem;
+      font-size: clamp(1.15rem, 2vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--lightest);
+    }
+
+    .prose p {
+      margin: 0 0 1.1rem;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose a {
+      color: var(--lightest);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .prose a:hover {
+      color: var(--accent);
+      border-bottom-color: transparent;
+    }
+
+    .subheading {
+      margin: 1.75rem 0 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--light);
+    }
+
+    .subheading:first-of-type {
+      margin-top: 0.25rem;
+    }
+
+    .list-points {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list-points li {
+      position: relative;
+      padding-left: 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .list-points li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.85rem;
+      line-height: inherit;
+    }
+
+    .list-points strong {
+      color: var(--lightest);
+      font-weight: 600;
+    }
+
+    blockquote.quote-box {
+      margin: 0 0 1.25rem;
+      padding: 1.5rem 1.5rem 1.5rem 1.25rem;
+      background: var(--navy-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--lightest);
+      font-style: normal;
+      letter-spacing: -0.02em;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .back-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid rgba(100, 255, 218, 0.25);
+      background: var(--navy-light);
+      color: var(--accent);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      line-height: 1;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.25s, visibility 0.25s, transform 0.25s, border-color 0.2s, background 0.2s;
+      z-index: 200;
+    }
+
+    .back-top:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+    }
+
+    .back-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .menu-toggle {
+      display: none;
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      z-index: 260;
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      border: 1px solid rgba(100, 255, 218, 0.25);
+      background: var(--navy-light);
+      color: var(--accent);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 12, 27, 0.72);
+      z-index: 90;
+      backdrop-filter: blur(4px);
+    }
+
+    .backdrop.is-open {
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s var(--ease);
+        box-shadow: none;
+        width: min(88vw, 300px);
+        padding-top: 5rem;
+      }
+
+      .sidebar.is-open {
+        transform: translateX(0);
+        box-shadow: 20px 0 50px rgba(2, 6, 23, 0.5);
+      }
+
+      .main {
+        margin-left: 0;
+        padding: 5rem 1.5rem 5rem;
+        max-width: none;
+      }
+
+      .skill-row {
+        margin-bottom: 3rem;
+      }
+
+      .profile-photo--main {
+        display: block;
+      }
+    }
+
+    @media print {
+      .sidebar, .back-top, .menu-toggle, .backdrop {
+        display: none !important;
+      }
+
+      .main {
+        margin: 0;
+        max-width: none;
+        padding: 0;
+        color: #222;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .brand-name, .brand-role, section h2, blockquote.quote-box, .list-points strong {
+        color: #111;
+      }
+
+      section {
+        break-inside: avoid;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .intro-block {
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 1rem 1.25rem;
+        margin-bottom: 1rem;
+      }
+
+      .intro-block .profile-photo--main {
+        display: block !important;
+        margin: 0;
+      }
+
+      .intro-block .profile-photo--main .profile-photo__frame {
+        width: 100px;
+        height: 100px;
+        border-color: #ccc;
+        box-shadow: none;
+      }
+
+      .intro-block .intro-kicker,
+      .intro-block .intro-lead {
+        grid-column: 2;
+      }
+
+      .intro-block + .skill-row {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="프로필 및 목차">
+      <div>
+        <header>
+          <figure class="profile-photo profile-photo--sidebar" aria-label="프로필 사진">
+            <div class="profile-photo__frame">
+              <img src="P.png" width="192" height="192" alt="이상철 프로필 사진" decoding="async">
+            </div>
+          </figure>
+          <p class="brand-name">이상철</p>
+          <p class="brand-role">소프트웨어 개발자</p>
+          <p class="brand-lead">
+            문제 해결과 혁신적인 서비스를 만드는 일에 집중합니다. 안정적인 운영과 성능 개선 경험을 바탕으로 팀에 기여하고 싶습니다.
+          </p>
+        </header>
+        <nav class="nav-wrap" aria-label="섹션 이동">
+          <ul class="nav-list">
+            <li><a href="#motivation" class="is-active">지원 동기 및 포부</a></li>
+            <li><a href="#personality">성격의 장단점</a></li>
+            <li><a href="#motto">생활신조</a></li>
+            <li><a href="#school">학창시절 경험</a></li>
+            <li><a href="#future">입사 후 포부</a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <div class="intro-block">
+        <figure class="profile-photo profile-photo--main" aria-hidden="true">
+          <div class="profile-photo__frame">
+            <img src="P.png" width="192" height="192" alt="" decoding="async">
+          </div>
+        </figure>
+        <p class="intro-kicker">자기소개서</p>
+        <p class="intro-lead">
+          <strong>백엔드와 시스템 안정성</strong>을 중시하는 개발자로, 대규모 트래픽 환경에서의 DB 설계·서버 최적화 경험을 바탕으로 귀사의 도전적인 과제에 기여하고 성장하고 싶습니다.
+        </p>
+      </div>
+      <div class="skill-row" aria-label="관련 스킬">
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">Django</span>
+        <span class="skill-pill">데이터베이스 설계</span>
+        <span class="skill-pill">서버 최적화</span>
+        <span class="skill-pill">백엔드</span>
+      </div>
+
+      <section id="motivation" class="reveal">
+        <h2>지원 동기 및 포부</h2>
+        <div class="prose">
+          <p>
+            안녕하세요. 소프트웨어 개발자로서 문제 해결과 혁신적인 서비스 창출에 열정을 가진 이상철입니다. 저는 대학에서 정보기술을 전공하며 다양한 프로그래밍 언어와 시스템 구조를 학습했고, 졸업 후에는 중견기업에서 3년간 백엔드 개발자로 근무하며 안정적인 서비스 운영과 성능 개선을 담당했습니다. 특히 대규모 트래픽을 처리하는 환경에서 효율적인 데이터베이스 설계와 서버 최적화 경험을 쌓을 수 있었습니다. 귀사의 도전적인 프로젝트와 성장 지향적인 개발 문화 속에서 저의 역량을 발휘하고, 더 나아가 새로운 기술을 선도하는 개발자로 성장하고 싶습니다.
+          </p>
+        </div>
+      </section>
+
+      <section id="personality" class="reveal">
+        <h2>성격의 장단점</h2>
+        <p class="subheading">장점</p>
+        <ul class="list-points">
+          <li>
+            <strong>책임감 있는 태도:</strong> 맡은 업무에 끝까지 책임을 다하며, 문제 발생 시 적극적으로 해결책을 모색합니다.
+          </li>
+          <li>
+            <strong>분석적 사고:</strong> 복잡한 문제를 구조적으로 분석하고 최적의 해결 방안을 찾는 데 강점이 있습니다.
+          </li>
+          <li>
+            <strong>팀워크 중시:</strong> 협업 과정에서 상대방의 의견을 존중하며, 원활한 커뮤니케이션을 통해 시너지를 만들어냅니다.
+          </li>
+        </ul>
+        <p class="subheading">단점</p>
+        <ul class="list-points">
+          <li>
+            <strong>신중한 성향:</strong> 때로는 의사결정 과정에서 지나치게 많은 정보를 검토하려 하여 속도가 늦어질 수 있습니다. 이를 개선하기 위해 상황에 맞는 빠른 판단과 실행력을 기르는 연습을 하고 있습니다.
+          </li>
+        </ul>
+      </section>
+
+      <section id="motto" class="reveal">
+        <h2>생활신조</h2>
+        <blockquote class="quote-box">"끊임없는 배움이 성장의 원동력이다"</blockquote>
+        <div class="prose">
+          <p>
+            저는 개발자로서 새로운 기술을 배우고 적용하는 과정이 곧 성장이라고 믿습니다. 변화하는 환경 속에서 학습을 멈추지 않고, 이를 통해 더 나은 서비스를 제공하는 것이 제 삶의 원칙입니다.
+          </p>
+        </div>
+      </section>
+
+      <section id="school" class="reveal">
+        <h2>학창시절 경험 및 특이사항</h2>
+        <div class="prose">
+          <p>
+            대학교 시절 교내 소프트웨어 경진대회에서 "스마트 헬스케어 플랫폼"을 개발하여 최우수상을 수상한 경험이 있습니다. 이 프로젝트에서 데이터 수집 및 분석 모듈을 담당하며 Python과 Django를 활용해 백엔드를 구현했습니다. 또한 팀 내에서 기술적 난제를 해결하며 주도적인 역할을 수행했습니다. 학회 활동을 통해 후배들에게 알고리즘과 자료구조를 가르치며 멘토링 경험을 쌓았고, 이는 현재 협업 환경에서 지식을 공유하고 팀을 이끄는 데 큰 도움이 되고 있습니다.
+          </p>
+        </div>
+      </section>
+
+      <section id="future" class="reveal">
+        <h2>입사 후 포부</h2>
+        <div class="prose">
+          <p>
+            입사 후에는 귀사의 개발 환경과 업무 프로세스를 빠르게 이해하고 적응하여 팀의 일원으로서 성실히 기여하겠습니다. 단기적으로는 맡은 프로젝트를 성공적으로 수행하며 회사의 비즈니스 목표 달성에 기여하고, 중장기적으로는 클라우드 인프라와 데이터 엔지니어링 분야에서 전문성을 강화하여 서비스의 확장성과 안정성을 높이는 데 기여하고 싶습니다. 궁극적으로는 기술 리더로 성장하여 후배 개발자들을 멘토링하고, 회사와 함께 혁신적인 서비스를 만들어가는 핵심 인재가 되고자 합니다.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button type="button" class="back-top" id="backTop" aria-label="맨 위로">↑</button>
+
+  <script>
+    (function () {
+      var navLinks = document.querySelectorAll(".nav-list a");
+      var sections = Array.from(navLinks).map(function (a) {
+        return document.querySelector(a.getAttribute("href"));
+      }).filter(Boolean);
+
+      function setActiveNav(id) {
+        navLinks.forEach(function (link) {
+          var href = link.getAttribute("href");
+          link.classList.toggle("is-active", href === "#" + id);
+        });
+      }
+
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActiveNav(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: "-18% 0px -50% 0px", threshold: 0 }
+      );
+
+      sections.forEach(function (sec) {
+        observer.observe(sec);
+      });
+
+      var revealEls = document.querySelectorAll(".reveal");
+      var revealObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+      );
+      revealEls.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+
+      var backTop = document.getElementById("backTop");
+      window.addEventListener("scroll", function () {
+        backTop.classList.toggle("is-visible", window.scrollY > 480);
+      }, { passive: true });
+
+      backTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      var sidebar = document.getElementById("sidebar");
+      var backdrop = document.getElementById("backdrop");
+      var menuToggle = document.getElementById("menuToggle");
+
+      function closeMenu() {
+        sidebar.classList.remove("is-open");
+        backdrop.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+
+      function openMenu() {
+        sidebar.classList.add("is-open");
+        backdrop.classList.add("is-open");
+        menuToggle.setAttribute("aria-expanded", "true");
+      }
+
+      menuToggle.addEventListener("click", function () {
+        if (sidebar.classList.contains("is-open")) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+
+      backdrop.addEventListener("click", closeMenu);
+
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          if (window.matchMedia("(max-width: 900px)").matches) {
+            closeMenu();
+          }
+        });
+      });
+
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>
